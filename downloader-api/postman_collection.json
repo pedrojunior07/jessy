@@ -1,0 +1,270 @@
+{
+  "info": {
+    "name": "Bayels Tools API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "API de utilidades para o bot Bayels: download de vídeos/áudios, conversão de documentos, ferramentas de imagem e geração de QR Code.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] },
+        "description": "Verifica se a API está online."
+      }
+    },
+    {
+      "name": "🎬 Video & Audio",
+      "item": [
+        {
+          "name": "Info do vídeo (sem download)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/info", "host": ["{{base_url}}"], "path": ["info"] },
+            "description": "Retorna título, duração, thumbnail, views. Suporta YouTube, TikTok, Instagram, Facebook, etc."
+          }
+        },
+        {
+          "name": "Download MP4 - YouTube",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n  \"format\": \"mp4\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/download", "host": ["{{base_url}}"], "path": ["download"] },
+            "description": "Faz streaming directo do arquivo MP4."
+          }
+        },
+        {
+          "name": "Pesquisar e baixar música por nome",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Doja Cat Say So\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/search-music", "host": ["{{base_url}}"], "path": ["search-music"] },
+            "description": "Pesquisa a música por nome no YouTube e faz download como MP3. Retorna JSON com file_path e serve_url."
+          }
+        },
+        {
+          "name": "Download MP3 - YouTube",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n  \"format\": \"mp3\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/download", "host": ["{{base_url}}"], "path": ["download"] },
+            "description": "Extrai áudio em MP3 192kbps. Requer FFmpeg."
+          }
+        },
+        {
+          "name": "Download MP4 - TikTok",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.tiktok.com/@username/video/1234567890\",\n  \"format\": \"mp4\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/download", "host": ["{{base_url}}"], "path": ["download"] }
+          }
+        },
+        {
+          "name": "Download MP4 - Instagram",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.instagram.com/reel/XXXXXXXXXXX/\",\n  \"format\": \"mp4\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/download", "host": ["{{base_url}}"], "path": ["download"] }
+          }
+        },
+        {
+          "name": "Download MP4 - Facebook",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.facebook.com/watch?v=1234567890\",\n  \"format\": \"mp4\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/download", "host": ["{{base_url}}"], "path": ["download"] }
+          }
+        },
+        {
+          "name": "Obter link temporário (para bots)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n  \"format\": \"mp4\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/download-link", "host": ["{{base_url}}"], "path": ["download-link"] },
+            "description": "Retorna JSON com file_path e serve_url. Ideal para o bot Baileys. Arquivo expira em 10 min."
+          }
+        },
+        {
+          "name": "Servir arquivo por nome",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/serve/{{filename}}",
+              "host": ["{{base_url}}"],
+              "path": ["serve", "{{filename}}"]
+            },
+            "description": "Serve um arquivo baixado via /download-link. Substitua {{filename}} pelo nome retornado."
+          }
+        }
+      ]
+    },
+    {
+      "name": "📄 Conversão de Documentos",
+      "item": [
+        {
+          "name": "PDF → DOCX",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "/path/to/documento.pdf", "description": "Arquivo PDF a converter" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/convert/pdf-to-docx", "host": ["{{base_url}}"], "path": ["convert", "pdf-to-docx"] },
+            "description": "Converte PDF em DOCX editável. Envia o arquivo em form-data com campo 'file'."
+          }
+        },
+        {
+          "name": "DOCX → PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "/path/to/documento.docx", "description": "Arquivo DOCX a converter" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/convert/docx-to-pdf", "host": ["{{base_url}}"], "path": ["convert", "docx-to-pdf"] },
+            "description": "Converte DOCX em PDF. Requer LibreOffice no servidor (sudo apt install libreoffice -y)."
+          }
+        },
+        {
+          "name": "Imagens → PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files[]", "type": "file", "src": "/path/to/imagem1.jpg", "description": "Primeira imagem" },
+                { "key": "files[]", "type": "file", "src": "/path/to/imagem2.png", "description": "Segunda imagem (opcional)" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/convert/image-to-pdf", "host": ["{{base_url}}"], "path": ["convert", "image-to-pdf"] },
+            "description": "Une uma ou mais imagens (JPG/PNG/WEBP) num único PDF. Enviar com campo 'files[]'."
+          }
+        },
+        {
+          "name": "Extrair texto do PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "/path/to/documento.pdf" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/text/extract-from-pdf", "host": ["{{base_url}}"], "path": ["text", "extract-from-pdf"] },
+            "description": "Extrai o texto de cada página do PDF e retorna em JSON. Útil para o bot responder perguntas sobre o conteúdo."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🖼️ Ferramentas de Imagem",
+      "item": [
+        {
+          "name": "Comprimir imagem",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "/path/to/imagem.jpg" },
+                { "key": "quality", "value": "70", "type": "text", "description": "Qualidade 1-95 (padrão: 70)" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/image/compress", "host": ["{{base_url}}"], "path": ["image", "compress"] },
+            "description": "Comprime JPG/PNG/WEBP. Headers de resposta incluem X-Original-Size e X-Compressed-Size."
+          }
+        },
+        {
+          "name": "Redimensionar imagem",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "/path/to/imagem.jpg" },
+                { "key": "width", "value": "800", "type": "text", "description": "Largura em px (opcional)" },
+                { "key": "height", "value": "", "type": "text", "description": "Altura em px (opcional — mantém proporção se só um for informado)" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/image/resize", "host": ["{{base_url}}"], "path": ["image", "resize"] },
+            "description": "Redimensiona imagem. Se só width ou height for informado, mantém proporção."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔳 QR Code",
+      "item": [
+        {
+          "name": "Gerar QR Code",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"https://wa.me/244900000000\",\n  \"size\": 10\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/qrcode", "host": ["{{base_url}}"], "path": ["qrcode"] },
+            "description": "Gera um QR Code PNG a partir de qualquer texto ou URL. 'size' controla o tamanho dos blocos (padrão: 10)."
+          }
+        }
+      ]
+    }
+  ]
+}

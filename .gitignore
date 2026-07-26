@@ -1,0 +1,26 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime state
+auth/
+downloads/
+*.log
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated media
+*.mp3
+*.mp4
+*.webm
+*.m4a
+
+# Local tooling
+.claude/
+.DS_Store

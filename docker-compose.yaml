@@ -1,0 +1,78 @@
+services:
+  api:
+    build:
+      context: ./downloader-api
+      dockerfile: Dockerfile
+    container_name: jessy-api
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      PORT: "5000"
+      FLASK_DEBUG: "false"
+      DB_HOST: ${DB_HOST:-localhost}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME:-jessy}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME:-jessy}
+    volumes:
+      - downloads:/app/downloads
+    networks:
+      - jessy-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jessy-bot
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+    ports:
+      - "3001:3001"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-nvidia/nemotron-3-super-120b-a12b:free}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-haiku-4-5-20251001}
+      FLASK_API_URL: http://api:5000
+      BAILEYS_AUTH_DIR: auth
+      MONITOR_PORT: "3001"
+      DB_HOST: ${DB_HOST:-localhost}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME:-jessy}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME:-jessy}
+      NODE_ENV: production
+    volumes:
+      - auth:/app/auth
+      - downloads:/app/downloads
+    networks:
+      - jessy-net
+
+volumes:
+  auth:
+    driver: local
+  downloads:
+    driver: local
+
+networks:
+  jessy-net:
+    driver: bridge
